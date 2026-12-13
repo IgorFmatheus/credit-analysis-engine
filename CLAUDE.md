@@ -42,3 +42,4 @@ Monorepo pnpm: `apps/api` (NestJS, contratos e clientes), `apps/worker` (Lambda 
 - Planeje antes de editar e espere aprovação do plano.
 - Toda decisão de arquitetura vira um ADR em `docs/adr/`.
 - Commits seguem Conventional Commits, sem trailer de coautoria de IA.
+- Ciclo de cada bolt: `/aidlc-bolt N`. Hooks em `.claude/settings.json` bloqueiam encerrar com typecheck ou testes falhando (até 3 tentativas), editar migração commitada, comandos `cdk` que alteram a AWS e acesso a arquivos de credenciais por shell.
