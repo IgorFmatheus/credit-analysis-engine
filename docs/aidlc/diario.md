@@ -1,6 +1,6 @@
 # Diário do projeto
 
-Uma entrada por bolt. É a matéria-prima dos posts da série no LinkedIn.
+Uma entrada por bolt.
 
 ## Bolt 0 · 2026-12-12
 
@@ -16,7 +16,7 @@ Uma entrada por bolt. É a matéria-prima dos posts da série no LinkedIn.
   3. Imports misturados entre CommonJS e ESM: o monorepo deveria ter um único padrão.
   4. Vitest em vez de Jest no NestJS: vai gerar trabalho a mais no futuro, porque os padrões e exemplos do Nest usam Jest.
   5. PostgreSQL 19: quero uma versão com compatibilidade já confirmada na AWS e no RDS.
-  6. O CLAUDE.md não seguiu o processo do plano. O plano manda rodar o `/init`, ver o que ele gera e cortar. A IA escreveu o arquivo direto, com o que sabia da sessão, e eu perdi a experiência de decidir o que cortar, que era matéria-prima de post.
+  6. O CLAUDE.md não seguiu o processo do plano. O plano manda rodar o `/init`, ver o que ele gera e cortar. A IA escreveu o arquivo direto, com o que sabia da sessão, e eu perdi a experiência de decidir o que cortar.
   7. As regras por pasta já tomam decisões do Bolt 1. A regra da API diz que o `tenant_id` vem do contexto autenticado, mas a autenticação ainda não foi discutida. A do motor exige erro tipado e explicação em cada decisão. Isso deveria sair da entrevista do Bolt 1.
   8. O `reviewer` não roda Bash, então não vê o `git diff` sozinho e depende de receber a lista de arquivos alterados. O plano pedia essas três ferramentas, mas a limitação não foi discutida.
 - O que os testes ou a revisão pegaram:
