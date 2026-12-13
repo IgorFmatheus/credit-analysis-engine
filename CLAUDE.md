@@ -1,0 +1,44 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+# Motor de análise de crédito
+
+Motor multi-tenant que analisa contratos de crédito com regras configuráveis por cliente e decisões explicadas. Construído com AI-DLC em seis bolts; o plano completo está em `docs/plano-de-desenvolvimento.md` e os artefatos de cada fase vão em `docs/aidlc/`.
+
+## Comandos
+
+- Instalar: `pnpm install`
+- Banco local: `pnpm db:up` (espera o health check) · `pnpm db:down` · `pnpm db:reset` (apaga o volume e recria)
+- Verificar: `pnpm lint && pnpm typecheck && pnpm test`
+- Formatar: `pnpm format`
+- Um pacote: `pnpm --filter @credit-analysis-engine/<api|worker|rules|infra> test`
+- Um teste: `pnpm --filter @credit-analysis-engine/rules test src/arquivo.test.ts -t "nome do teste"` (sem `--`: o pnpm o repassa ao Vitest e o `-t` é ignorado)
+- CDK: `pnpm --filter @credit-analysis-engine/infra synth`. Nunca rode `cdk deploy` sem aprovação explícita.
+
+## Arquitetura
+
+Monorepo pnpm: `apps/api` (NestJS, contratos e clientes), `apps/worker` (Lambda que consome a fila), `packages/rules` (motor de regras puro), `infra/` (AWS CDK).
+
+- PostgreSQL 19 local via `docker-compose.yml`, com dois bancos: `credit_analysis` (dev) e `credit_analysis_test` (testes de integração, criado por `docker/postgres/init/`). URLs em `.env.example`.
+- Driver, ORM e migrações ainda não foram escolhidos (Bolt 2, com ADR).
+
+## Armadilhas de configuração
+
+- TypeScript fixado em `~6.0`: o typescript-eslint ainda não aceita o 7.x. Não atualize sem checar o peer range.
+- O TS 6 não carrega `@types/*` sozinho; `tsconfig.base.json` declara `"types": ["node"]`. Tipos extras se importam explicitamente (ex.: `import type { SQSHandler } from 'aws-lambda'`).
+- `apps/api` é CommonJS (convenção do NestJS); os demais pacotes são ESM, então imports relativos neles levam `.js`.
+- Os testes da API usam `vitest.config.mts` com `unplugin-swc`, porque o esbuild não emite os metadados de decorators de que a injeção de dependência do NestJS precisa.
+- Dependências com script de instalação precisam estar em `allowBuilds` no `pnpm-workspace.yaml` (`pnpm approve-builds <pkg>`).
+
+## Regras de domínio
+
+- Multi-tenant: toda tabela tem `tenant_id` e nenhuma consulta roda sem ele.
+- `packages/rules` não importa NestJS, AWS nem banco (o ESLint bloqueia em `eslint.config.js`).
+- Regras de cliente nunca são avaliadas com `eval` nem `new Function`.
+
+## Forma de trabalho
+
+- Planeje antes de editar e espere aprovação do plano.
+- Toda decisão de arquitetura vira um ADR em `docs/adr/`.
+- Commits seguem Conventional Commits, sem trailer de coautoria de IA.
