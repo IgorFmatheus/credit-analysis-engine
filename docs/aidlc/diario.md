@@ -25,4 +25,3 @@ Uma entrada por bolt. É a matéria-prima dos posts da série no LinkedIn.
   - O comando de "rodar um teste" com `--` ignorava silenciosamente o filtro `-t`; corrigido no CLAUDE.md.
   - O teste do hook de segredos pegou um caminho do Windows (`apps\api\.env.local`) que passava pelo filtro.
   - O próprio hook de `cdk deploy` bloqueou o comando que gerava seus casos de teste: prova de que ele já estava ativo.
-- Ideia de post: [preencher]

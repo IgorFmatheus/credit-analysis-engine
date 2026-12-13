@@ -38,5 +38,4 @@ Se o mesmo erro acontecer duas vezes, pare e sugira `/clear` com um prompt melho
 - O que a IA propôs de bom:
 - Onde eu discordei e por quê:
 - O que os testes ou a revisão pegaram:
-- Ideia de post:
 ```
