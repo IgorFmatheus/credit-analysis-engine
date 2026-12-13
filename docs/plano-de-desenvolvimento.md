@@ -91,9 +91,9 @@ Cada bolt cabe em horas ou poucos dias. O prompt inicial abre o passo 2 do ciclo
 
 No Bolt 6, nenhum `cdk deploy` roda sem a sua aprovação: deixe uma regra de bloqueio ou um hook para esse comando.
 
-## Registro de decisões e conteúdo para o LinkedIn
+## Registro de decisões
 
-O diário do projeto é a matéria-prima dos posts. Mantenha um arquivo `docs/aidlc/diario.md` com uma entrada por bolt:
+Mantenha um arquivo `docs/aidlc/diario.md` com uma entrada por bolt:
 
 ```markdown
 ## Bolt N · [data]
@@ -101,10 +101,9 @@ O diário do projeto é a matéria-prima dos posts. Mantenha um arquivo `docs/ai
 - O que a IA propôs de bom:
 - Onde eu discordei e por quê:
 - O que os testes ou a revisão pegaram:
-- Ideia de post:
 ```
 
-Cada bolt rende um post da série: Bolt 1 vira o post da Inception, os Bolts 2 a 5 alimentam os posts de bolts, discordâncias, regras e testes, e o Bolt 6 vira o post de Operations. A retrospectiva final usa os tempos e números do diário.
+A retrospectiva final usa os tempos e números do diário.
 
 ## Critérios de pronto de cada bolt
 
@@ -116,4 +115,3 @@ Um bolt só termina quando todos os itens abaixo estão marcados.
 - [ ] ADR escrito para cada decisão de arquitetura
 - [ ] Nenhuma consulta ao banco sem `tenant_id`
 - [ ] Entrada do bolt no diário, com tempo e discordâncias
-- [ ] Post do bolt rascunhado

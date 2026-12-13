@@ -27,7 +27,6 @@ Se o mesmo erro acontecer duas vezes, pare e sugira `/clear` com um prompt melho
 - [ ] ADR escrito para cada decisão de arquitetura
 - [ ] Nenhuma consulta ao banco sem `tenant_id`
 - [ ] Entrada do bolt no diário, com tempo e discordâncias
-- [ ] Post do bolt rascunhado
 
 ## Entrada do diário
 
@@ -38,5 +37,4 @@ Se o mesmo erro acontecer duas vezes, pare e sugira `/clear` com um prompt melho
 - O que a IA propôs de bom:
 - Onde eu discordei e por quê:
 - O que os testes ou a revisão pegaram:
-- Ideia de post:
 ```
