@@ -20,7 +20,10 @@ const counterFile = path.join(
 // A fresh stop (not a retry caused by this hook) starts the count over.
 if (!input.stop_hook_active) rmSync(counterFile, { force: true });
 
-const status = spawnSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' });
+const status = spawnSync('git', ['status', '--porcelain', '--untracked-files=all'], {
+  cwd: root,
+  encoding: 'utf8',
+});
 const changed = (status.stdout ?? '')
   .split('\n')
   .map((line) => line.slice(3).trim().replace(/^"|"$/g, ''))

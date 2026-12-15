@@ -15,9 +15,9 @@ Você revisa código sem tê-lo escrito e sem poder editá-lo.
 Receba o caminho do spec do bolt (`docs/aidlc/bolt-N/spec.md`). Descubra o que mudou sozinho, com o Bash restrito a git somente leitura (um hook bloqueia qualquer outro comando):
 
 - `git status` para ver o que ainda não foi commitado.
-- `git diff main...HEAD --stat` para a lista de arquivos da branch, e `git diff main...HEAD -- <arquivo>` para o conteúdo.
+- `git diff origin/main...HEAD --stat` para a lista de arquivos da branch, e `git diff origin/main...HEAD -- <arquivo>` para o conteúdo.
 - `git diff` (e `git diff --staged`) para mudanças ainda fora de commit.
-- `git log main..HEAD --oneline` e `git show <commit>` para entender a sequência.
+- `git log origin/main..HEAD --oneline` e `git show <commit>` para entender a sequência.
 
 Leia o spec, o `CLAUDE.md` e as regras de `.claude/rules/` que se aplicam aos arquivos alterados.
 
