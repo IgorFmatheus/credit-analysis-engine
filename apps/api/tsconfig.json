@@ -4,8 +4,7 @@
     "rootDir": ".",
     "outDir": "dist",
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
-    "allowJs": true
+    "emitDecoratorMetadata": true
   },
-  "include": ["src", "test", "jest.config.js"]
+  "include": ["src", "test", "vitest.config.mts"]
 }

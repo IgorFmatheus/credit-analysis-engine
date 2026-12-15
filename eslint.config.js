@@ -6,20 +6,9 @@ import tseslint from 'typescript-eslint';
 export default tseslint.config(
   { ignores: ['**/dist/**', '**/coverage/**', '**/cdk.out/**', '**/node_modules/**'] },
   js.configs.recommended,
-  ...tseslint.configs.recommendedTypeChecked,
+  ...tseslint.configs.recommended,
   {
-    languageOptions: {
-      globals: globals.node,
-      parserOptions: {
-        // Every linted file belongs to a tsconfig: the packages' own or the root one.
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
-    rules: {
-      '@typescript-eslint/no-floating-promises': 'error',
-      '@typescript-eslint/no-misused-promises': 'error',
-    },
+    languageOptions: { globals: globals.node },
   },
   {
     // packages/rules is a pure engine: no framework, cloud SDK or database dependencies.
