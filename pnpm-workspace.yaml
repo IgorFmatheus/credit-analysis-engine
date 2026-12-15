@@ -3,6 +3,5 @@ packages:
   - packages/*
   - infra
 allowBuilds:
-  '@parcel/watcher': false
   '@swc/core': true
   esbuild: true
