@@ -51,4 +51,5 @@ Spec em `docs/aidlc/bolt-0/correcoes.md`.
 
 - O que os testes ou a revisão pegaram:
   - O `node_modules` ainda apontava para a store do diretório antigo do repositório (`analise-financeira`); foi preciso reinstalar.
-  - O hook de `cdk deploy` bloqueou, de novo, um comando só porque o texto passado a ele citava o comando.
+  - O hook de `cdk deploy` bloqueou, de novo, um comando só porque o texto passado a ele citava o comando. Na terceira vez, o commit do ambiente reproduzível citava o script novo de preparação e, no mesmo comando, `infra/cdk.json`; o título do commit precisou evitar o nome do script.
+  - Com o `devEngines.runtime`, o npm passou a ler o pin mas não baixa o Node: `npx` e `npm` no terminal falham com `EBADDEVENGINES` quando o Node do sistema é outro (aqui, 24.10.0). Os scripts do pnpm não são afetados; o ADR 0008 e o CLAUDE.md mandam usar `pnpm exec`.
