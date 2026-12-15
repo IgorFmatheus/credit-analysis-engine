@@ -17,6 +17,7 @@ Spec das correções que fecham o Bolt 0, a partir das oito discordâncias regis
 6. **CLAUDE.md pelo processo do plano.** Numa sessão limpa, rodar o `/init`, comparar o que ele gera com o CLAUDE.md atual e decidir o que cortar. Anotar no diário o que o `/init` gerou e o que foi cortado.
 7. **Regras por pasta sem decisões do Bolt 1.** Remover de `.claude/rules/` o que antecipa decisões ainda não tomadas: a origem do `tenant_id` (autenticação) e o formato de erro e de explicação do motor. As regras certas saem da entrevista do Bolt 1.
 8. **`reviewer` vê o diff sozinho.** O subagente recebe uma forma de ler o diff sem poder editar arquivos, por exemplo Bash limitado a `git diff`, `git log` e `git show` por regra de permissão, e a instrução explica como usá-lo. A decisão entre essa opção e manter só leitura com a lista de arquivos passada pelo usuário fica registrada.
+9. **Ambiente reproduzível.** Quem clona o repositório prepara tudo com um comando e roda com as mesmas versões do CI: Node exato baixado pelo pnpm, `.nvmrc` com a mesma versão e imagem do PostgreSQL fixada na minor. Um ADR novo registra a decisão. Incluído em 2026-12-15, depois do `/init`.
 
 ## Fora de escopo
 
@@ -25,7 +26,7 @@ Spec das correções que fecham o Bolt 0, a partir das oito discordâncias regis
 
 ## Pronto quando
 
-- [ ] Critérios 1 a 8 atendidos
+- [ ] Critérios 1 a 9 atendidos
 - [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` passando localmente e no CI
-- [ ] ADRs novos para Jest na API, ESM em todo o monorepo e versão do PostgreSQL
-- [ ] Diário do Bolt 0 atualizado com as correções
+- [x] ADRs novos para Jest na API, ESM em todo o monorepo, versão do PostgreSQL e ambiente reproduzível
+- [x] Diário do Bolt 0 atualizado com as correções
