@@ -35,7 +35,15 @@ Spec em `docs/aidlc/bolt-0/correcoes.md`.
 3. **ESM na API:** `"type": "module"` e imports com `.js` (ADR 0005). Depois do build, `GET /health` responde `{"status":"ok","rulesEngine":"0.0.0"}`.
 4. **Jest na API:** Jest 30 em ESM com `@swc/jest` e `@jest/globals` (ADR 0004, substitui parcialmente o 0001). O `@parcel/watcher`, que vem com o Jest, ficou como `false` em `allowBuilds`.
 5. **PostgreSQL 18:** a major mais nova em suporte padrão no RDS e coberta pelo free tier. O 19 só existe em preview (ADR 0006, com as fontes). A imagem 18 se recusa a subir sobre o volume do 19 (encontra `/var/lib/postgresql/19/docker`). Conferi que os dois bancos estavam vazios e rodei `pnpm db:reset`, que subiu o 18.7 com `credit_analysis` e `credit_analysis_test`, e os dados persistiram depois de um `db:down` e `db:up`. Quem tinha o volume do 19 roda `pnpm db:reset` uma vez.
-6. **CLAUDE.md pelo `/init`:** [pendente: rodar o `/init` numa sessão limpa e anotar aqui o que ele gerou e o que foi cortado]. As armadilhas de CommonJS e Vitest na API já foram corrigidas.
+6. **CLAUDE.md pelo `/init`:** rodei o `/init` numa sessão limpa em 2026-12-15. Como o CLAUDE.md já existia, ele não gerou um arquivo novo: comparou o atual com o repositório e sugeriu cinco mudanças. Aceitei quatro e cortei uma:
+   - Aceita: o "Verificar" passou a rodar tudo o que o job `verify` do CI roda (`format:check`, `build` e `cdk synth`), não só lint, typecheck e testes.
+   - Aceita em parte: das regras por pasta, entraram o `import` em vez de `import type` nas classes injetadas da API e o `pnpm db:reset` depois de mudar `docker/postgres/init/`, além de uma linha apontando para `.claude/rules/`. Cortei a regra de usar `credit_analysis_test` nos testes de integração, porque ela é do Bolt 2 e o CLAUDE.md já diz para que serve esse banco.
+   - Aceita: o hook `PostToolUse` roda o Prettier em cada arquivo editado.
+   - Aceita: uma linha sobre os subagentes `test-engineer` e `reviewer`.
+   - Cortada: registrar as versões de Node (24) e pnpm (11), que já estão em `.nvmrc`, `engines` e `packageManager`.
+
+   As armadilhas de CommonJS e Vitest na API já tinham sido corrigidas antes.
+
 7. **Regras por pasta:** saíram a origem do `tenant_id` (`api.md`) e o erro tipado e a explicação de cada decisão (`rules-engine.md`). A `api.md` ganhou as armadilhas de Jest em ESM.
 8. **reviewer:** escolhido o Bash restrito em vez de receber a lista de arquivos. Um hook no frontmatter do agente (`.claude/hooks/reviewer-git-only.mjs`) só deixa passar `git diff`, `git log`, `git show` e `git status`, um comando por vez, sem pipes, redirecionamentos, `--output`, `--ext-diff` nem `--textconv`. A permissão por padrão (`Bash(git diff:*)`) no campo `tools` do agente não está documentada, e regras em `settings.json` valeriam para a sessão inteira, não só para o revisor. Testado com 16 comandos permitidos e bloqueados.
 
