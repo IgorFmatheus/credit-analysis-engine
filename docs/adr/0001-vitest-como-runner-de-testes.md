@@ -1,6 +1,6 @@
 # 0001. Vitest como runner de testes em todo o monorepo
 
-- Status: Aceito
+- Status: Substituído parcialmente por [0004](0004-jest-na-api.md) (a API usa Jest)
 - Data: 2026-12-12
 - Bolt: 0
 

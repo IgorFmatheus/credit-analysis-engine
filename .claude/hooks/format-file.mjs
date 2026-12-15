@@ -24,5 +24,6 @@ try {
   if (formatted !== source) writeFileSync(abs, formatted);
 } catch (error) {
   // A syntax error is not this hook's job to report; typecheck and lint will.
-  process.stderr.write(`format-file: ${error.message}\n`);
+  const message = error instanceof Error ? error.message : String(error);
+  process.stderr.write(`format-file: ${message}\n`);
 }

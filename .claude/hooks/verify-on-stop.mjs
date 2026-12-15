@@ -20,7 +20,10 @@ const counterFile = path.join(
 // A fresh stop (not a retry caused by this hook) starts the count over.
 if (!input.stop_hook_active) rmSync(counterFile, { force: true });
 
-const status = spawnSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' });
+const status = spawnSync('git', ['status', '--porcelain', '--untracked-files=all'], {
+  cwd: root,
+  encoding: 'utf8',
+});
 const changed = (status.stdout ?? '')
   .split('\n')
   .map((line) => line.slice(3).trim().replace(/^"|"$/g, ''))
@@ -38,8 +41,31 @@ if (run.status === 0) {
   process.exit(0);
 }
 
-const attempts =
-  (existsSync(counterFile) ? JSON.parse(readFileSync(counterFile, 'utf8')).attempts : 0) + 1;
+/**
+ * @param {string} text
+ * @returns {unknown}
+ */
+function parseJson(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+}
+
+/** Attempts saved by previous blocks; a missing or corrupt counter counts as zero. */
+function previousAttempts() {
+  if (!existsSync(counterFile)) return 0;
+  const saved = parseJson(readFileSync(counterFile, 'utf8'));
+  return typeof saved === 'object' &&
+    saved !== null &&
+    'attempts' in saved &&
+    typeof saved.attempts === 'number'
+    ? saved.attempts
+    : 0;
+}
+
+const attempts = previousAttempts() + 1;
 writeFileSync(counterFile, JSON.stringify({ attempts }));
 
 const tail = `${run.stdout ?? ''}${run.stderr ?? ''}`.trim().split('\n').slice(-60).join('\n');

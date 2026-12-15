@@ -2,7 +2,7 @@ name: credit-analysis-engine
 
 services:
   postgres:
-    image: postgres:19-alpine
+    image: postgres:18.7-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-credit}
