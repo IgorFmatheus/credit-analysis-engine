@@ -8,7 +8,7 @@ Motor multi-tenant que analisa contratos de crédito com regras configuráveis p
 
 ## Comandos
 
-- Instalar: `pnpm install`
+- Preparar o ambiente: `pnpm bootstrap` (instala e sobe o banco). Só instalar: `pnpm install`
 - Banco local: `pnpm db:up` (espera o health check) · `pnpm db:down` · `pnpm db:reset` (apaga o volume e recria)
 - Verificar (o mesmo que o job `verify` do CI): `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm --filter @credit-analysis-engine/infra synth --quiet`
 - Formatar: `pnpm format`
@@ -31,6 +31,7 @@ Monorepo pnpm: `apps/api` (NestJS, contratos e clientes), `apps/worker` (Lambda 
 - A API testa com Jest em ESM e `@swc/jest` (ADR 0004); o resto usa Vitest. Em ESM não há `jest.mock`: use `overrideProvider` do Nest ou `jest.unstable_mockModule`. Classes injetadas por construtor entram com `import`, não `import type`, senão o metadado de DI perde o tipo.
 - `packages/rules` é lido pelo código-fonte no typecheck e nos testes, pela condição `@credit-analysis-engine/source` (ADR 0007); só o build usa `dist/`.
 - O ESLint usa informação de tipos: todo arquivo lintado precisa estar em um tsconfig (arquivos soltos da raiz e `.claude/hooks/` ficam no `tsconfig.json` da raiz).
+- Versões fixadas (ADR 0008): o pnpm baixa o Node de `devEngines.runtime` e roda todo script com ele; `node` direto no terminal usa o do sistema, e `npx` falha com `EBADDEVENGINES` se ele não for o 24.24.0: use `pnpm exec`. Ao atualizar o Node, mude `devEngines.runtime.version` e `.nvmrc` juntos. A imagem do Postgres fica na minor exata (`18.7-alpine`).
 - Dependências com script de instalação precisam estar em `allowBuilds` no `pnpm-workspace.yaml` (`pnpm approve-builds <pkg>`).
 
 ## Regras de domínio
