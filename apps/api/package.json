@@ -2,14 +2,15 @@
   "name": "@credit-analysis-engine/api",
   "version": "0.0.0",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --passWithNoTests"
   },
   "dependencies": {
+    "@credit-analysis-engine/rules": "workspace:*",
     "@nestjs/common": "^12.6.3",
     "@nestjs/core": "^12.6.3",
     "@nestjs/platform-express": "^12.6.3",
@@ -17,7 +18,10 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
+    "@jest/globals": "^30.5.2",
+    "@nestjs/testing": "^12.6.3",
     "@swc/core": "^1.16.30",
-    "unplugin-swc": "^2.0.0"
+    "@swc/jest": "^0.2.39",
+    "jest": "^30.5.2"
   }
 }
