@@ -83,11 +83,11 @@ Cada bolt cabe em horas ou poucos dias. O prompt inicial abre o passo 2 do ciclo
 | Bolt | Objetivo | Prompt inicial | Entregável |
 | --- | --- | --- | --- |
 | 1 · Inception | Transformar a intenção em requisitos e unidades | “Quero analisar contratos de crédito automaticamente, com regras configuráveis por cliente e decisões explicadas. Me entreviste até conseguir escrever os requisitos e as unidades de trabalho em docs/aidlc/inception/.” | Requisitos, perguntas e respostas, unidades U1 a U5 |
-| 2 · U1 + U2 | Clientes, regras versionadas e API de contratos | “Leia docs/aidlc/inception/ e me entreviste sobre o modelo de dados multi-tenant e a API de contratos.” | Schema PostgreSQL, migrações, API com outbox e testes de integração |
-| 3 · U3 | Motor de regras puro | “Vamos especificar o motor de regras de packages/rules: formato do JSON, operadores e o que acontece com regras inválidas.” | Interpretador sem eval, testes de cada operador |
-| 4 · U4 | Worker, fila e bureau simulado | “Me entreviste sobre o worker: idempotência, retries, DLQ e o contrato do bureau simulado.” | Lambda consumindo a fila, bureau fake, testes |
-| 5 · U5 | Decisão, explicação e webhook | “Vamos especificar como a decisão é salva, explicada e enviada ao cliente por webhook.” | Decisão com motivos, webhook assinado, testes |
-| 6 · Operations | Infra, deploy e observabilidade | “Planeje a infraestrutura no AWS CDK dentro do free tier e me mostre o custo estimado antes de qualquer deploy.” | Stack CDK, pipeline no GitHub Actions, traces com OpenTelemetry |
+| 2 · U1 + U2 | Tenants, chaves de API, configuração versionada e API de contratos | “Leia docs/aidlc/inception/ e me entreviste sobre o modelo de dados multi-tenant, as chaves de API, a configuração versionada e a API de contratos.” | Schema PostgreSQL, migrações, autenticação por chave de API, API administrativa, API com outbox e testes de integração |
+| 3 · U3 | Motor de regras puro | “Vamos especificar o motor de regras de packages/rules: formato do JSON, operadores e o que acontece com regras inválidas.” | Interpretador sem eval, testes de cada operador, validação das regras ao salvar a configuração |
+| 4 · U4 | Worker, fila, bureau simulado e decisão automática | “Me entreviste sobre o worker: idempotência, retries, DLQ, o contrato do bureau simulado e como a decisão automática é salva e explicada.” | Lambda consumindo a fila, bureau fake, decisão automática com explicação, testes |
+| 5 · U5 | Análise manual, revisão e webhook | “Vamos especificar a cadeia de análise manual, a revisão de reprovações automáticas e o envio dos eventos ao cliente por webhook.” | Cadeia de aprovação, revisão (LGPD), pendência, webhook assinado com retry, testes |
+| 6 · Operations | Infra, deploy e observabilidade | “Planeje a infraestrutura no AWS CDK dentro do free tier e me mostre o custo estimado antes de qualquer deploy.” | Stack CDK, pipeline no GitHub Actions, traces com OpenTelemetry, jobs agendados de pendência e retenção, alarme SNS por e-mail |
 
 No Bolt 6, nenhum `cdk deploy` roda sem a sua aprovação: deixe uma regra de bloqueio ou um hook para esse comando.
 

@@ -61,3 +61,24 @@ Spec em `docs/aidlc/bolt-0/correcoes.md`.
     - Corrigido: o `reviewer` comparava com uma `main` local, que não existe num clone novo; agora usa `origin/main`.
     - Descartado: contornar o hook do `reviewer` com opções abreviadas (`--outp`, `--ext`). No git 2.51 as opções de diff não aceitam abreviação, e os dois comandos falham. Drivers externos e textconv rodam por padrão no `git diff`, mas dependem de configuração local do git, fora do repositório.
     - Descartado: devolver a `api.md` a regra da origem do `tenant_id`. Ela saiu de propósito pelo critério 7 e volta na entrevista do Bolt 1.
+
+## Bolt 1 · 2026-12-15
+
+Spec em `docs/aidlc/bolt-1/spec.md`; requisitos, perguntas e respostas e unidades em `docs/aidlc/inception/`.
+
+- Tempo gasto: 2 horas
+- O que a IA propôs de bom:
+  - Um esquema de campos por tenant, validado na entrada, em vez de campos fixos de um setor (ADR 0010).
+  - Configuração versionada, com o contrato preso às versões com que foi analisado (ADR 0011).
+  - Fechar as seis perguntas em aberto antes do plano: retenção, revisão (LGPD, art. 20), prazo da análise manual, canal de alerta, retry do webhook e rotação da chave de API.
+  - Levar a decisão automática para U4, junto do worker que chama o motor, e dar à cadeia manual um lugar explícito em U5.
+- Onde eu discordei e por quê:
+  1. Bureau indisponível: a IA propôs mandar o contrato para análise manual; eu quis reprovar com o motivo "dados do bureau indisponíveis" e alertar quem opera o sistema a cada erro, inclusive em cada retry.
+  2. Prazo da análise automática: a IA propôs 1 minuto no p95; fixei 15 minutos.
+  3. Canal de alerta: a IA propôs deixar o tópico SNS pronto para Slack ou PagerDuty; basta o e-mail.
+- O que os testes ou a revisão pegaram (subagente `reviewer`, 12 apontamentos, nenhum bloqueante, todos resolvidos):
+  - A regra de que o `tenant_id` vem da chave de API não cobria a API administrativa, o worker nem os jobs. Agora as regras por pasta tratam os três casos.
+  - `api.md` ainda dizia que a API avalia o contrato, o que contradiz a decisão automática no worker.
+  - O spec fixa o webhook na versão do contrato sem que isso tenha sido perguntado na entrevista. Fixado, uma troca de URL ou de segredo vazado não alcança os contratos em análise manual. A dúvida ficou em aberto para o Bolt 5.
+  - Alertas, free tier e CloudWatch estavam só em U4 e U5; a retenção estava em U2 sem quem agendasse o job.
+  - Extrapolações dos requisitos (validação do CPF, campos fora do esquema) viraram perguntas em aberto, e as suposições da IA ficaram registradas em `perguntas-e-respostas.md`.

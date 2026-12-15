@@ -12,3 +12,6 @@ Cada decisão de arquitetura vira um ADR numerado nesta pasta (veja a skill `adr
 | [0006](0006-postgresql-18.md)                            | PostgreSQL 18 no ambiente local                 | Aceito                            | 0    |
 | [0007](0007-rules-consumido-pelo-codigo-fonte.md)        | packages/rules consumido pelo código-fonte      | Aceito                            | 0    |
 | [0008](0008-ambiente-de-desenvolvimento-reproduzivel.md) | Ambiente de desenvolvimento reproduzível        | Aceito                            | 0    |
+| [0009](0009-autenticacao-por-chave-de-api.md)            | Autenticação dos tenants por chave de API       | Aceito                            | 1    |
+| [0010](0010-esquema-de-contrato-por-tenant.md)           | Esquema de contrato por tenant                  | Aceito                            | 1    |
+| [0011](0011-versionamento-da-configuracao-do-tenant.md)  | Versionamento da configuração do tenant         | Aceito                            | 1    |
