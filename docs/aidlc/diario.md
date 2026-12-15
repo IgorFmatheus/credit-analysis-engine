@@ -4,7 +4,7 @@ Uma entrada por bolt.
 
 ## Bolt 0 · 2026-12-12
 
-- Tempo gasto: [preencher]
+- Tempo gasto: 6 horas
 - O que a IA propôs de bom:
   - Transformar a regra "packages/rules não importa NestJS, AWS nem banco" em erro de lint, em vez de deixá-la só no CLAUDE.md.
   - Bloquear `cdk deploy`/`destroy`/`bootstrap` e o acesso a `.env` com um hook já no Bolt 0, não só no Bolt 6.
