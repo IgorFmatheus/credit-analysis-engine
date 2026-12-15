@@ -47,6 +47,8 @@ Spec em `docs/aidlc/bolt-0/correcoes.md`.
 7. **Regras por pasta:** saíram a origem do `tenant_id` (`api.md`) e o erro tipado e a explicação de cada decisão (`rules-engine.md`). A `api.md` ganhou as armadilhas de Jest em ESM.
 8. **reviewer:** escolhido o Bash restrito em vez de receber a lista de arquivos. Um hook no frontmatter do agente (`.claude/hooks/reviewer-git-only.mjs`) só deixa passar `git diff`, `git log`, `git show` e `git status`, um comando por vez, sem pipes, redirecionamentos, `--output`, `--ext-diff` nem `--textconv`. A permissão por padrão (`Bash(git diff:*)`) no campo `tools` do agente não está documentada, e regras em `settings.json` valeriam para a sessão inteira, não só para o revisor. Testado com 16 comandos permitidos e bloqueados.
 
+9. **Ambiente reproduzível** (incluído em 2026-12-15, depois do `/init`): o `devEngines.runtime` fixa o Node 24.24.0 e o pnpm o baixa e roda todo script com ele. O `.nvmrc` tem a mesma versão para o CI e para o `node` direto no terminal. A imagem ficou em `postgres:18.7-alpine`, com o Dependabot propondo as minors, e o `pnpm bootstrap` instala e sobe o banco (ADR 0008). A documentação disponível do pnpm já era a do 12, então testei antes numa pasta separada no 11.9.0: o Node vai para o lockfile com o checksum de cada plataforma e vale também em `pnpm -r` e `--filter`, mas o 11 não intercepta o `node` digitado direto no terminal.
+
 - O que os testes ou a revisão pegaram:
   - O `node_modules` ainda apontava para a store do diretório antigo do repositório (`analise-financeira`); foi preciso reinstalar.
   - O hook de `cdk deploy` bloqueou, de novo, um comando só porque o texto passado a ele citava o comando.
