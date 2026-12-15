@@ -27,5 +27,5 @@ Spec das correções que fecham o Bolt 0, a partir das oito discordâncias regis
 
 - [ ] Critérios 1 a 8 atendidos
 - [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` passando localmente e no CI
-- [ ] ADRs novos para Jest na API, ESM em todo o monorepo e versão do PostgreSQL
-- [ ] Diário do Bolt 0 atualizado com as correções
+- [x] ADRs novos para Jest na API, ESM em todo o monorepo e versão do PostgreSQL
+- [x] Diário do Bolt 0 atualizado com as correções
